@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css">
+<style>
+body{width:1600px;padding:40px 44px;background:#fff}
+h1{font-size:30px;margin:6px 0 4px}
+.sub{font-size:16px;color:var(--tx2);margin-bottom:30px}
+.fluxo{display:flex;align-items:stretch;gap:0}
+.etapa{flex:1;background:var(--fundo);border-radius:14px;padding:20px 18px;border-top:5px solid var(--azul)}
+.etapa.fim{border-top-color:var(--verde)}
+.seta{width:46px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#9aa3af}
+.num{font-size:13px;font-weight:700;color:var(--azul);letter-spacing:.08em}
+.etapa.fim .num{color:var(--verde)}
+h2{font-size:20px;margin:6px 0 10px}
+ul{padding-left:18px;font-size:14px;line-height:1.5;color:#333}
+.arq{margin-top:12px;font-size:12.5px;color:var(--tx2)}
+.arq code{font-size:12px}
+.contagem{display:flex;gap:10px;margin-top:28px;font-size:15px;color:var(--tx2);align-items:center}
+.contagem b{color:var(--tx);font-size:20px}
+.pill{background:var(--fundo);border-radius:999px;padding:8px 16px}
+</style></head><body>
+<div class="rotulo">Grupo 7 · Projeto Games</div>
+<h1>Fluxo do pipeline de dados: do CSV bruto à recomendação</h1>
+<div class="sub">Cada etapa lê a saída da anterior. Para reproduzir: rode os notebooks 01 → 02 → 03, ou só <code>python scripts/gerar_banco.py</code> para recriar o banco.</div>
+<div class="fluxo">
+ <div class="etapa"><div class="num">FONTE</div><h2>Backloggd via Kaggle</h2>
+  <ul><li>Raspagem pública do Backloggd</li><li>1.512 linhas × 14 colunas</li><li>Coleta do início de 2023</li></ul>
+  <div class="arq"><code>dados/brutos/games.csv</code></div></div>
+ <div class="seta">→</div>
+ <div class="etapa"><div class="num">01 · EXTRAÇÃO E INTEGRAÇÃO</div><h2>Ler, diagnosticar, unir</h2>
+  <ul><li>Hash SHA-256 do arquivo</li><li>Diagnóstico de 8 tipos de problema</li><li>Remove 382 cópias exatas</li><li>Consolida 13 coletas repetidas</li><li>Cabeçalhos em português</li></ul>
+  <div class="arq"><code>01_extracao_integracao.ipynb</code><br>→ <code>games_integrado.csv</code></div></div>
+ <div class="seta">→</div>
+ <div class="etapa"><div class="num">02 · ETL E SQL</div><h2>Transformar e carregar</h2>
+  <ul><li><code>limpar_texto()</code>, <code>lista_para_texto()</code>, <code>k_para_numero()</code></li><li>Datas reais; "TBD" vira nulo</li><li>Listas viram tabelas N:N</li><li>Carga no SQLite + 12 consultas</li><li>Auditoria de antes e depois</li></ul>
+  <div class="arq"><code>02_etl_sql.ipynb</code> · <code>sql/*.sql</code><br>→ <code>projeto.db</code>, <code>games_limpo.csv</code></div></div>
+ <div class="seta">→</div>
+ <div class="etapa"><div class="num">03 · EDA E VISUALIZAÇÃO</div><h2>Explorar e contar</h2>
+  <ul><li>7 gráficos de 7 tipos</li><li>Correlação de Spearman</li><li>Exercício de antes e depois</li><li>Painel final</li></ul>
+  <div class="arq"><code>03_eda_visualizacao.ipynb</code><br>→ <code>docs/figuras/*.png</code></div></div>
+ <div class="seta">→</div>
+ <div class="etapa fim"><div class="num">ENTREGA</div><h2>Recomendação</h2>
+  <ul><li>Big Idea</li><li>Resumo executivo (1 página)</li><li>Slides e vídeo do pitch</li></ul>
+  <div class="arq"><code>docs/resumo_executivo.pdf</code><br><code>docs/pitch_slides.pdf</code></div></div>
+</div>
+<div class="contagem"><span class="pill"><b>1.512</b> linhas brutas</span>→<span class="pill"><b>1.130</b> sem cópias exatas</span>→<span class="pill"><b>1.117</b> jogos únicos</span>→<span class="pill"><b>6</b> tabelas no SQLite</span>→<span class="pill"><b>1.080</b> jogos lançados e com nota na análise</span></div>
+</body></html>

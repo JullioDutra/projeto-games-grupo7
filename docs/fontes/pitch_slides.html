@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css">
+<style>
+@page{size:1280px 720px;margin:0}
+body{background:#fff}
+.s{width:1280px;height:720px;padding:56px 72px;position:relative;overflow:hidden;page-break-after:always;background:var(--fundo)}
+.s.escuro{background:var(--escuro);color:#fff}
+.s.escuro .rotulo{color:#7cb7ff}
+.s h1{font-size:44px;line-height:1.15;margin-top:10px}
+.s h2{font-size:34px;line-height:1.2;margin:8px 0 18px}
+.lead{font-size:21px;color:var(--tx2);line-height:1.45;margin-top:18px}
+.escuro .lead{color:#c3cad5}
+.n{position:absolute;bottom:24px;right:40px;font-size:13px;color:#9aa3af}
+.quem{position:absolute;bottom:24px;left:72px;font-size:13px;color:#9aa3af}
+.grid2{display:flex;gap:40px;align-items:center}
+.grid2>div{flex:1}
+img.g{width:100%;border-radius:10px;background:#fff;padding:8px}
+.cards{display:flex;gap:18px;margin-top:26px}
+.card{flex:1;background:#fff;border-radius:14px;padding:22px}
+.card b{font-size:40px;display:block;color:var(--tx)}
+.card span{font-size:16px;color:var(--tx2)}
+.card.azul b{color:var(--azul)}
+.lista{font-size:20px;line-height:1.55;padding-left:22px}
+.lista li{margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:18px;background:#fff;border-radius:12px;overflow:hidden}
+th{background:var(--escuro);color:#fff;text-align:left;padding:10px 16px;font-size:16px}
+td{padding:9px 16px;border-bottom:1px solid #eee}
+td.r{color:#c0283c;font-weight:700} td.v{color:var(--verde);font-weight:700}
+.time{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.time div{background:rgba(255,255,255,.06);border-radius:12px;padding:16px 20px;font-size:19px}
+.time span{display:block;font-size:14px;color:#9aa3af;margin-top:4px}
+.big{font-size:30px;line-height:1.35;font-weight:700;margin-top:24px}
+.big em{font-style:normal;color:#7cb7ff}
+.destaque{font-size:22px;background:#fff;border-left:6px solid var(--azul);padding:16px 20px;border-radius:8px;margin-top:18px;line-height:1.4}
+</style></head><body>
+
+<section class="s escuro">
+ <div class="rotulo" style="margin-top:110px">Grupo 7 · Entrega final</div>
+ <h1>Nota alta não traz jogadores agora,<br>mas multiplica quem quer jogar depois</h1>
+ <p class="lead">O que 1.117 jogos do Backloggd ensinam a um estúdio que vai escolher o próximo projeto</p>
+ <div class="time">
+  <div>Thales Murillo Siqueira Teodoro<span>Matrícula 2320908</span></div>
+  <div>Jullio Cesar Godoi Dutra<span>Matrícula 2310206</span></div>
+  <div>Ryan Gustavo Leite Teodoro<span>Matrícula 2311671</span></div>
+  <div>João Marcelo Conceição Sousa<span>Matrícula 2311149</span></div>
+ </div>
+ <div class="n">1</div>
+</section>
+
+<section class="s">
+ <div class="rotulo">O problema</div>
+ <h2>Em qual jogo um estúdio deve apostar, e como saber se deu certo?</h2>
+ <div class="grid2" style="align-items:flex-start">
+  <div><ul class="lista">
+   <li><b>Público:</b> estúdios e publicadoras escolhendo o próximo projeto.</li>
+   <li><b>Pergunta 1:</b> a nota da comunidade acompanha o <i>alcance</i> do jogo (quantos jogaram) ou a <i>demanda</i> (quantos querem jogar)?</li>
+   <li><b>Pergunta 2:</b> em quais gêneros é mais fácil ser bem avaliado?</li>
+  </ul></div>
+  <div><div class="destaque"><b>Fonte:</b> <i>Popular Video Games 1980-2023</i> (Kaggle), raspado do <b>Backloggd</b>, rede em que jogadores registram o que jogaram, o que estão jogando e o que querem jogar, e dão nota de 0,5 a 5.</div>
+  <div class="destaque">Dados reais e públicos · coleta do início de 2023</div></div>
+ </div>
+ <div class="n">2</div>
+</section>
+
+<section class="s">
+ <div class="rotulo">Os dados e o pipeline</div>
+ <h2>Do CSV bruto ao banco SQL em três notebooks</h2>
+ <img class="g" src="../fluxo_pipeline.png" style="margin-top:6px">
+ <div class="n">3</div>
+</section>
+
+<section class="s">
+ <div class="rotulo">Limpeza · auditoria de antes e depois</div>
+ <h2>Um quarto da base era ruído</h2>
+ <table>
+  <tr><th>Problema medido</th><th>Antes (bruto)</th><th>Depois (limpo)</th></tr>
+  <tr><td>Listas salvas como texto</td><td class="r">4.535</td><td class="v">0</td></tr>
+  <tr><td>Números abreviados com "K" (ex.: "17K")</td><td class="r">3.356</td><td class="v">0</td></tr>
+  <tr><td>Quebras de linha e espaços extras</td><td class="r">1.135</td><td class="v">0</td></tr>
+  <tr><td>Linhas inteiramente duplicadas</td><td class="r">382</td><td class="v">0</td></tr>
+  <tr><td>Mesmo jogo coletado duas vezes (consolidado)</td><td class="r">13</td><td class="v">0</td></tr>
+  <tr><td>Listas vazias "[]" · cabeçalhos fora do padrão · datas "TBD"</td><td class="r">15 · 14 · 3</td><td class="v">0</td></tr>
+ </table>
+ <p class="lead" style="margin-top:14px">1.512 linhas → <b>1.117 jogos únicos</b> em 6 tabelas SQLite (jogos, gêneros, equipes, reviews e as pontes N:N).</p>
+ <div class="n">4</div>
+</section>
+
+<section class="s">
+ <div class="rotulo">Achado 1</div>
+ <h2>A nota quase não tem relação com quantos já jogaram</h2>
+ <div class="grid2">
+  <div style="flex:2.6"><img class="g" src="../figuras/g5_dispersao_nota_engajamento.png"></div>
+  <div><div class="cards" style="flex-direction:column;margin-top:0">
+   <div class="card"><b>0,09</b><span>correlação nota × jogadores</span></div>
+   <div class="card azul"><b>0,51</b><span>correlação nota × wishlist</span></div>
+  </div></div>
+ </div>
+ <div class="n">5</div>
+</section>
+
+<section class="s">
+ <div class="rotulo">Achado 2</div>
+ <h2>Nota 4 ou mais: 4,6× mais wishlist, só 1,5× mais jogadores</h2>
+ <div class="grid2">
+  <div style="flex:1.5"><img class="g" src="../figuras/g7_indice_por_faixa.png"></div>
+  <div><p class="lead" style="margin-top:0">Quantos jogaram depende de <b>franquia, marketing e idade</b> do jogo.</p>
+  <p class="lead">A qualidade percebida aparece na <b>fila de quem quer jogar</b> (wishlist e backlog): é um indicador de <b>demanda futura</b>.</p></div>
+ </div>
+ <div class="n">6</div>
+</section>
+
+<section class="s">
+ <div class="rotulo">Achado 3</div>
+ <h2>A chance de ser bem avaliado depende do gênero</h2>
+ <div class="grid2">
+  <div style="flex:2.3"><img class="g" src="../figuras/antes_depois_2_depois.png" style="max-height:520px;object-fit:contain"></div>
+  <div><ul class="lista">
+   <li><b style="color:var(--azul)">Visual Novel 64%</b>, Estratégia por turnos 46%, RPG 42% com nota ≥ 4</li>
+   <li>Média geral: 33%</li>
+   <li><b style="color:var(--laranja)">Fighting 10%</b> e Racing 16%</li>
+  </ul></div>
+ </div>
+ <div class="n">7</div>
+</section>
+
+<section class="s escuro">
+ <div class="rotulo" style="margin-top:60px">Big Idea</div>
+ <p class="big">Para escolher o próximo projeto, um estúdio deve <em>apostar em gêneros em que a qualidade é reconhecida</em>, como RPG, Estratégia por turnos e Visual Novel, e <em>medir o sucesso também pela wishlist</em>, porque jogos com nota 4 ou mais têm 4,6 vezes mais wishlist, e não mais jogadores no curto prazo.</p>
+ <div class="n">8</div>
+</section>
+
+<section class="s">
+ <div class="rotulo">Recomendações</div>
+ <h2>O que fazer com isso</h2>
+ <div class="cards">
+  <div class="card"><b style="font-size:24px">1 · Priorizar RPG e Estratégia por turnos</b><span>42 a 46% com nota ≥ 4, contra 33% na média. E RPG tem público: 347 jogos na base.</span></div>
+  <div class="card"><b style="font-size:24px">2 · Visual Novel como nicho</b><span>A maior taxa de nota ≥ 4 (64%), mas com metade dos jogadores médios: serve para reputação, não volume.</span></div>
+ </div>
+ <div class="cards" style="margin-top:18px">
+  <div class="card"><b style="font-size:24px">3 · Meta de wishlist antes do lançamento</b><span>Wishlist e backlog andam com a qualidade percebida (ρ 0,51 e 0,42). Acompanhar desde o anúncio.</span></div>
+  <div class="card"><b style="font-size:24px">4 · Cautela em Fighting e Racing</b><span>Só 10 a 16% chegam a nota 4. Entrar só com um diferencial claro.</span></div>
+ </div>
+ <div class="n">9</div>
+</section>
+
+<section class="s">
+ <div class="rotulo">Limitações e próximos passos</div>
+ <h2>O que estes dados não dizem</h2>
+ <div class="grid2" style="align-items:flex-start">
+  <div><ul class="lista">
+   <li><b>Amostra dos jogos populares</b> do Backloggd, não o mercado inteiro (viés de sobrevivência).</li>
+   <li><b>Uma única coleta</b> (início de 2023): jogos de 2023 em diante ficaram fora.</li>
+   <li><b>Comunidade ≠ vendas:</b> são registros de usuários, não receita.</li>
+   <li><b>Correlação não é causa.</b></li>
+  </ul></div>
+  <div><ul class="lista">
+   <li>Cruzar com dados de vendas ou de jogadores simultâneos (ex.: Steam).</li>
+   <li>Repetir a coleta para medir a wishlist <i>antes</i> e <i>depois</i> do lançamento.</li>
+   <li>Analisar o texto das reviews (sentimento) por gênero.</li>
+  </ul></div>
+ </div>
+ <div class="n">10</div>
+</section>
+
+<section class="s escuro">
+ <div class="rotulo" style="margin-top:150px">Obrigado</div>
+ <h1>Perguntas?</h1>
+ <p class="lead">Código, notebooks, banco SQL, resumo executivo e vídeo no repositório do GitHub do projeto.<br>Fonte dos dados: kaggle.com/datasets/arnabchaki/popular-video-games-1980-2023</p>
+ <div class="n">11</div>
+</section>
+</body></html>

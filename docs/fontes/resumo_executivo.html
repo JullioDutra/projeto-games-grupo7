@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css">
+<style>
+@page{size:A4;margin:0}
+body{width:210mm;height:297mm;padding:11mm 12mm 9mm;font-size:11.6px;line-height:1.48;overflow:hidden}
+.topo{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--tx);padding-bottom:5px}
+.topo h1{font-size:19px;line-height:1.15}
+.topo .meta{text-align:right;font-size:9px;color:var(--tx2)}
+.big{background:var(--escuro);color:#fff;border-radius:8px;padding:9px 13px;margin:8px 0 7px}
+.big .rotulo{color:#7cb7ff;font-size:9px}
+.big p{font-size:14.5px;line-height:1.38;margin-top:3px;font-weight:600}
+.big p span{color:#7cb7ff}
+h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--azul);margin:12px 0 4px}
+.kpis{display:flex;gap:6px;margin:2px 0 4px}
+.kpi{flex:1;background:var(--fundo);border-radius:6px;padding:5px 8px}
+.kpi b{font-size:20px;display:block;line-height:1.1}
+.kpi span{font-size:9.6px;color:var(--tx2)}
+.graficos{display:flex;gap:10px;margin-top:8px}
+.graficos figure{flex:1;margin:0}
+.graficos img{width:100%;display:block}
+figcaption{font-size:10px;color:var(--tx2);margin-top:2px}
+.duas{display:flex;gap:12px}
+.duas>div{flex:1}
+ol,ul{padding-left:15px}
+li{margin-bottom:5px}
+.rec li b{color:var(--tx)}
+.rodape{position:absolute;bottom:7mm;left:12mm;right:12mm;font-size:8.2px;color:var(--tx2);border-top:1px solid #ddd;padding-top:3px}
+</style></head><body>
+<div class="topo">
+ <div><div class="rotulo" style="font-size:9.5px">Resumo executivo · Grupo 7</div>
+ <h1>Nota da comunidade não traz jogadores agora,<br>mas multiplica quem quer jogar depois</h1></div>
+ <div class="meta">Base: 1.117 jogos do Backloggd (1980-2023)<br>Thales Teodoro · Jullio Dutra<br>Ryan Teodoro · João Marcelo Sousa</div>
+</div>
+
+<div class="big"><div class="rotulo">Big Idea</div>
+<p>Para escolher o próximo projeto, um estúdio deve <span>apostar em gêneros em que a qualidade é reconhecida (RPG, Estratégia por turnos, Visual Novel)</span> e <span>medir o sucesso também pela wishlist</span>, porque jogos com nota 4 ou mais têm 4,6 vezes mais wishlist, e não mais jogadores no curto prazo.</p></div>
+
+<div class="kpis">
+ <div class="kpi"><b>1.512 → 1.117</b><span>linhas brutas → jogos únicos depois da limpeza</span></div>
+ <div class="kpi"><b>0,09</b><span>correlação nota × jogadores (Spearman): quase nenhuma</span></div>
+ <div class="kpi"><b>0,51</b><span>correlação nota × wishlist: moderada</span></div>
+ <div class="kpi"><b>33%</b><span>dos jogos lançados têm nota 4 ou mais</span></div>
+</div>
+
+<div class="graficos">
+ <figure><img src="../figuras/g7_indice_por_faixa.png"><figcaption>Da faixa de nota mais baixa para a mais alta, a wishlist sobe 4,6× e os jogadores só 1,5×.</figcaption></figure>
+ <figure><img src="../figuras/antes_depois_2_depois.png"><figcaption>A chance de ser bem avaliado depende do gênero: de 64% (Visual Novel) a 10% (Fighting).</figcaption></figure>
+</div>
+
+<div class="duas">
+<div class="rec"><h2>Recomendações</h2><ol>
+ <li><b>Priorizar RPG e Estratégia por turnos.</b> 42% e 46% dos jogos desses gêneros têm nota ≥ 4, contra 33% na média. RPG ainda é o 2º maior gênero da base (347 jogos), então há público.</li>
+ <li><b>Visual Novel como aposta de nicho e baixo custo.</b> É o gênero com a maior taxa de nota ≥ 4 (64%), mas tem cerca de metade dos jogadores médios: serve para construir reputação, não volume.</li>
+ <li><b>Acompanhar wishlist e backlog como meta antes do lançamento.</b> São os indicadores que andam com a qualidade percebida (ρ = 0,51 e 0,42). O número de jogadores reflete franquia e idade do jogo.</li>
+ <li><b>Em Fighting e Racing, entrar só com um diferencial claro.</b> Apenas 10% e 16% dos jogos desses gêneros chegam a nota 4.</li>
+</ol></div>
+<div><h2>Limitações</h2><ul>
+ <li><b>Amostra, não o mercado:</b> são os jogos mais populares do Backloggd. Clássicos antigos aparecem porque sobreviveram (viés de sobrevivência).</li>
+ <li><b>Uma única coleta (início de 2023):</b> jogos de 2023 em diante foram tirados das análises de nota. Os números mudam com o tempo.</li>
+ <li><b>Comunidade ≠ vendas:</b> "jogaram" e "wishlist" são registros de usuários da rede, não receita nem unidades vendidas.</li>
+ <li><b>Contagens arredondadas</b> na fonte ("3.9K") e só 6 reviews de amostra por jogo.</li>
+ <li><b>Correlação não é causa:</b> um jogo pode ter nota alta e wishlist alta por um terceiro fator, como hype ou franquia.</li>
+ <li>Um jogo conta em <b>todos os seus gêneros</b>, então as categorias se sobrepõem.</li>
+</ul></div>
+</div>
+
+<div class="rodape">Fonte: <i>Popular Video Games 1980-2023</i> (Kaggle, arnabchaki), raspado de backloggd.com. Métodos: limpeza em Python/pandas, SQLite (6 tabelas, 12 consultas) e correlação de Spearman. Recorte das análises de nota: 1.080 jogos lançados até 31/12/2022 e com nota. Código e dados no repositório do projeto.</div>
+</body></html>

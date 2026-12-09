@@ -1,0 +1,6 @@
+:root{--azul:#257de0;--laranja:#f47230;--cinza:#b8b8b8;--tx:#191919;--tx2:#5f6368;--fundo:#f7f8fa;--escuro:#111827;--verde:#0f9d6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter","DejaVu Sans",Arial,sans-serif;color:var(--tx);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rotulo{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--azul);font-weight:700}
+.muted{color:var(--tx2)}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:.9em;background:#eef1f5;padding:1px 5px;border-radius:4px}
