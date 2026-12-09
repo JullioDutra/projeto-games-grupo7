@@ -8,7 +8,7 @@
 
 ## 🎬 Vídeo do pitch
 
-**Link:** _ADICIONAR AQUI o link do YouTube (não listado) ou do Google Drive (acesso para "qualquer pessoa com o link")_
+**Link:** https://drive.google.com/drive/folders/15YVpZuU8jeDOaiX03DxN0ae2Aghk1c5d?usp=drive_link
 
 Slides: [`docs/pitch_slides.pdf`](docs/pitch_slides.pdf) · Resumo executivo: [`docs/resumo_executivo.pdf`](docs/resumo_executivo.pdf)
 
